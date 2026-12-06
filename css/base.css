@@ -156,6 +156,7 @@ h2 em { color: var(--accent); }
 @media (max-width: 1099px), (max-aspect-ratio: 1/1) {
   h1 { font-size: clamp(2.8rem, 13vw, 5.2rem); }
   h2 { font-size: clamp(2.35rem, 10vw, 4rem); }
+  .pop h2 { font-size: 1.65rem; text-align: center; }
   .lead { font-size: 1.16rem; }
   .js, .js body { height: auto; overflow: visible; overscroll-behavior: auto; }
   .js .deck { position: relative; inset: auto; overflow-x: clip; }

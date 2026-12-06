@@ -16,18 +16,44 @@
       <div class="svc-foot"><span>${i ? 'From ' : ''}${price}<small>${per}</small></span><button class="btn" type="button" data-popup="manager">Ask about this</button></div></div>
   </article>`).join('');
   const cards = [...box.children], tabs = cards.map(c => c.querySelector('.svc-tab'));
+  const header = document.querySelector('.top');
   const { compact, reduce } = window.SS;
+  let scrollFrame = 0;
+  const cancelScroll = () => cancelAnimationFrame(scrollFrame);
+  ['pointerdown', 'wheel', 'keydown'].forEach(event => addEventListener(event, cancelScroll, { passive: true }));
+
+  function alignCard(card, initialTop) {
+    const finalTop = header.getBoundingClientRect().bottom + 16;
+    const startTop = Math.max(initialTop, finalTop);
+    const duration = parseFloat(getComputedStyle(box).getPropertyValue('--svc-duration'));
+    const start = performance.now();
+
+    function frame(now) {
+      if (!compact.matches) return;
+      const progress = reduce.matches || !duration ? 1 : Math.min(1, (now - start) / duration);
+      const eased = progress * progress * (3 - 2 * progress);
+      const targetTop = startTop + (finalTop - startTop) * eased;
+      // An earlier card can still be shrinking, so read the heading's current position.
+      const offset = card.getBoundingClientRect().top - targetTop;
+      if (Math.abs(offset) > .5) window.scrollBy({ top: offset, behavior: 'instant' });
+      if (progress < 1) scrollFrame = requestAnimationFrame(frame);
+    }
+
+    frame(start);
+  }
+
   function open(i, focus, first) {
+    const card = cards[i];
+    const shouldAlign = !first && compact.matches && !card.classList.contains('open');
+    const initialTop = shouldAlign ? card.getBoundingClientRect().top : 0;
+    cancelScroll();
     cards.forEach((c, k) => {
       c.classList.toggle('open', k === i);
       tabs[k].setAttribute('aria-expanded', k === i);
       tabs[k].tabIndex = k === i && !compact.matches ? -1 : 0;
     });
-    if (focus && !compact.matches) cards[i].querySelector('h3').focus({ preventScroll: true });
-    if (!first && compact.matches) setTimeout(() => {
-      const y = cards[i].getBoundingClientRect().top;
-      if (y < 76 || y > innerHeight * .6) window.scrollBy({ top: y - 92, behavior: reduce.matches ? 'instant' : 'smooth' });
-    }, reduce.matches ? 0 : 520);
+    if (focus && !compact.matches) card.querySelector('h3').focus({ preventScroll: true });
+    if (shouldAlign) alignCard(card, initialTop);
   }
   tabs.forEach((t, i) => t.addEventListener('click', e => open(i, e.detail === 0)));
   open(0, false, true);
