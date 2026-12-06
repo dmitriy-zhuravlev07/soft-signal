@@ -1,0 +1,37 @@
+# Environment files and local credentials
+.env
+.env.*
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+id_ed25519
+id_rsa
+credentials.json
+secrets.json
+
+# Dependencies and generated files
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+/dist/
+/coverage/
+*.log
+
+# Local tooling and OS files
+/.claude/
+/.codex/
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local design sources and previous iterations
+/_old/
+/brand/
+/images-raw/
+/image-prompts.md
+/tools/import_images.py
