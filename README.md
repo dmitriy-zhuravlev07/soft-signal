@@ -2,6 +2,8 @@
 
 Soft Signal is an interactive landing page for a fictional social media studio. The portfolio project explores how a service business can show its work, explain its pricing, and guide a visitor from the first impression to a project brief.
 
+[Open the live demo](https://soft-signal-agency.vercel.app/)
+
 ![Soft Signal landing page artwork](assets/img/og.jpg)
 
 ## Features
