@@ -37,6 +37,7 @@ On Windows, use `py tools/serve.py`. Open [http://127.0.0.1:4180](http://127.0.0
 | Path | Purpose |
 | --- | --- |
 | `index.html` | Page structure, section anchors, form, and social preview metadata |
+| `404.html` | Page shown for addresses that do not exist |
 | `css/base.css` | Fonts, shared styles, navigation, and slide layout |
 | `css/slides.css` | Section-specific styles and responsive adjustments |
 | `js/` | Slide controller and scripts for individual sections |
@@ -45,7 +46,7 @@ On Windows, use `py tools/serve.py`. Open [http://127.0.0.1:4180](http://127.0.0
 
 ## Deployment
 
-Serve the contents of the project root with any static host. Keep the relative paths between `index.html`, `css/`, `js/`, and `assets/` intact. For GitHub Pages, the root of the publishing branch is the site entry point. Once the final site URL is known, set `og:url` and use an absolute URL for `og:image` in `index.html`.
+Serve the contents of the project root with any static host. Keep the relative paths between `index.html`, `css/`, `js/`, and `assets/` intact. Vercel, Netlify and GitHub Pages show `404.html` for missing addresses on their own; the page loads its files from the site root, so it also works for deep links. The preview server returns it too. For GitHub Pages, the root of the publishing branch is the site entry point. Once the final site URL is known, set `og:url` and use an absolute URL for `og:image` in `index.html`.
 
 ## Credits
 
