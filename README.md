@@ -51,3 +51,7 @@ Serve the contents of the project root with any static host. Keep the relative p
 ## Credits
 
 The site bundles [Geologica](assets/fonts/OFL-Geologica.txt) and [Onest](assets/fonts/OFL-Onest.txt) under the SIL Open Font License.
+
+## Copyright
+
+Copyright © 2026 Dmytro Zhuravlov. All rights reserved. See [LICENSE](LICENSE).
